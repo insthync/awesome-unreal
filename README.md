@@ -302,6 +302,7 @@ Load images into Unreal at runtime without hitches
 * [Custom Shape Button](https://github.com/JanSeliv/CustomShapeButton) - A plugin that allows the creation of buttons of any shape or form.
 * [RemWidgetComponent](https://github.com/RemRemRemRe/RemWidgetComponent) - Component for user widget
 * [RemWidgetComponentEditor](https://github.com/RemRemRemRe/RemWidgetComponentEditor) - Editor customization for RemWidgetComponent
+* [UMG Outliner](https://github.com/ichenpipi/UMGOutliner) - Unreal Engine 5 (UE5) editor plugin for inspecting and debugging live UMG widgets in PIE: widget tree, viewport picking, live property editing, and Sequencer animation preview.
 
 ## Utilities
 * [ZipUtility Plugin](https://github.com/getnamo/ZipUtility-ue4) - Event driven 7zip utility plugin for Unreal Engine 4
