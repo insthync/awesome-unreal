@@ -149,6 +149,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [OpenLand](https://github.com/GameDev4K/unreal-open-land) - An OpenSource Landscape Auto Material
 * [DungeonGenerator](https://github.com/orfeasel/DungeonGenerator) - An Unreal Engine 4 Dungeon Generator
 * [ProceduralDungeon](https://github.com/BenPyton/ProceduralDungeon) - This is an Unreal Engine 4/5 plugin to generate procedural dungeon.
+* [TerraKit](https://github.com/khanglvm/terrakit) - Open-source (MIT) 16-bit hydraulically eroded UE5 Landscape heightmaps (.r16 + PNG-16), aligned RGBA splatmaps, normals, and WebGL2 3D viewer.
 
 ## Gameplay
 * [UE4-CustomGravityPlugin](https://github.com/mhousse1247/UE4-CustomGravityPlugin) - Unreal Engine 4 : Custom Gravity Plugin
