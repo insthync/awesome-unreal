@@ -1,0 +1,21 @@
+name: Notify Marketplace App
+
+on:
+  push:
+    branches: [main]
+    paths: ['README.md']
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger AwesomeUnreal Pages enrich & deploy
+        if: ${{ secrets.APP_DISPATCH_TOKEN != '' }}
+        env:
+          TOKEN: ${{ secrets.APP_DISPATCH_TOKEN }}
+        run: |
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${TOKEN}" \
+            https://api.github.com/repos/ScottKirvan/AwesomeUnreal/dispatches \
+            -d '{"event_type":"data-fork-updated"}'
