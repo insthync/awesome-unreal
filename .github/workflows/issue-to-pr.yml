@@ -1,0 +1,72 @@
+name: Convert Submission Issue to PR
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+jobs:
+  issue_to_pr:
+    if: contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout clean master mirror
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Create submit/<slug> branch and open PR to main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+          body = os.environ["ISSUE_BODY"]
+          issue_num = os.environ["ISSUE_NUMBER"]
+          def extract(heading: str) -> str:
+              m = re.search(rf"### {re.escape(heading)}\s*\n+([^\n#]+)", body)
+              return m.group(1).strip() if m else ""
+          name = extract("Resource Name")
+          url = extract("Repository or Resource URL")
+          category = extract("Category")
+          desc = extract("Short Description")
+          if not (name and url and category and desc):
+              print("Missing required fields in issue body.")
+              sys.exit(1)
+          slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or f"item-{issue_num}"
+          branch = f"submit/{slug}-{issue_num}"
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "checkout", "-b", branch, "origin/master"], check=True)
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+          nl = "\r\n" if "\r\n" in content else "\n"
+          lines = content.splitlines()
+          target_header = f"## {category}"
+          entry = f"* [{name}]({url}) - {desc}"
+          idx = next((i for i, l in enumerate(lines) if l.strip() == target_header), None)
+          if idx is None:
+              print(f"Category '{target_header}' not found in README.md")
+              sys.exit(1)
+          insert_at = idx + 1
+          while insert_at < len(lines) and not lines[insert_at].startswith("## "):
+              insert_at += 1
+          while insert_at > idx + 1 and lines[insert_at - 1].strip() == "":
+              insert_at -= 1
+          lines.insert(insert_at, entry)
+          with open("README.md", "w", encoding="utf-8") as f:
+              f.write(nl.join(lines) + nl)
+          subprocess.run(["git", "add", "README.md"], check=True)
+          subprocess.run(["git", "commit", "-m", f"Add {name} under {category}"], check=True)
+          subprocess.run(["git", "push", "origin", branch], check=True)
+          subprocess.run([
+              "gh", "pr", "create",
+              "--base", "main",
+              "--head", branch,
+              "--title", f"Add {name}",
+              "--body", f"Automated PR from submission issue #{issue_num}.\n\n- **Category:** {category}\n- **URL:** {url}\n- **Description:** {desc}\n\nCloses #{issue_num}"
+          ], check=True)
+          PY

@@ -1,0 +1,89 @@
+name: Vet Submission PR
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'README.md'
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Lint README, check duplicates, and verify added URLs
+        id: check
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys, urllib.request
+          from urllib.parse import urlparse
+          diff = subprocess.check_output(
+              ["git", "diff", "-U0", "origin/main...HEAD", "--", "README.md"],
+              text=True,
+          )
+          added_lines = [
+              line[1:].strip()
+              for line in diff.splitlines()
+              if line.startswith("+") and not line.startswith("+++")
+          ]
+          with open("README.md", "r", encoding="utf-8", errors="replace") as f:
+              full_readme = f.read()
+          def canonicalize(url: str) -> str:
+              p = urlparse(url.strip())
+              host = p.netloc.lower()
+              path = re.sub(r"\.git$", "", p.path.rstrip("/"))
+              return f"https://{host}{path}"
+          all_urls = re.findall(r"\((https?://[^\s)]+)\)", full_readme)
+          counts = {}
+          for u in all_urls:
+              c = canonicalize(u)
+              counts[c] = counts.get(c, 0) + 1
+          errors = []
+          checked = []
+          bullet_re = re.compile(r"^\*\s+\[([^\]]+)\]\((https?://[^\s)]+)\)(?:\s+[-–—]{1,2}\s+.+)?$")
+          for line in added_lines:
+              if not line or line.startswith("#") or not line.startswith("* "):
+                  continue
+              m = bullet_re.match(line)
+              if not m:
+                  errors.append(f"Invalid list item format: `{line}` (expected `* [Name](https://...) - Description`)")
+                  continue
+              name, url = m.group(1), m.group(2)
+              if counts.get(canonicalize(url), 0) > 1:
+                  errors.append(f"Duplicate URL detected: `{url}` (already exists in `README.md`)")
+              req = urllib.request.Request(
+                  url,
+                  headers={"User-Agent": "awesome-unreal-vetting-bot/1.0"},
+                  method="GET",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      if resp.status >= 400:
+                          errors.append(f"URL returned HTTP {resp.status}: `{url}`")
+                      else:
+                          checked.append(f"- `{name}` ({url}) -> HTTP {resp.status} OK")
+              except Exception as exc:
+                  errors.append(f"URL unreachable (`{url}`): {exc}")
+          summary = "### Automated Submission Vetting\n\n"
+          if checked:
+              summary += "**Reachable Links:**\n" + "\n".join(checked) + "\n\n"
+          if errors:
+              summary += "**Issues Found:**\n" + "\n".join(f"- {e}" for e in errors) + "\n"
+          else:
+              summary += "All automated link, format, and duplicate checks passed.\n"
+          with open("vet_summary.md", "w", encoding="utf-8") as out:
+              out.write(summary)
+          print(summary)
+          if errors:
+              sys.exit(1)
+          PY
+      - name: Post vetting summary on PR
+        if: always() && hashFiles('vet_summary.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file vet_summary.md

@@ -1,0 +1,81 @@
+name: Submit a Resource
+description: Propose a new open-source Unreal Engine plugin, tool, project, or doc for the catalog.
+title: "[Submit]: "
+labels: ["submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Resource Name
+      description: Short name of the plugin, tool, or project (e.g. `SMN2`).
+      placeholder: MyUnrealPlugin
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Repository or Resource URL
+      description: Full HTTPS URL (e.g. `https://github.com/owner/repo`).
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Which category in README.md does this belong to?
+      options:
+        - Ability System
+        - AI
+        - Anti Cheat / Cheat
+        - Build Tools and CI
+        - Camera
+        - Character Movement
+        - Controller
+        - Pawn
+        - Physic
+        - Plugin
+        - Data Exporter
+        - Database Connector
+        - Editor
+        - Effects
+        - Framework
+        - Game Data
+        - Game Environment
+        - Gameplay
+        - Game Save
+        - Graphics
+        - Graphics Compute Plugins
+        - Importer / Runtime Data Loader
+        - Localization
+        - Machine Learning
+        - Mobile
+        - Modding
+        - Networking
+        - Node
+        - Online Services
+        - Physics
+        - Project templates
+        - Scripting
+        - Serializing
+        - Sound
+        - Voice
+        - VR
+        - UI
+        - Utilities
+        - Template
+        - Text Editor Extensions
+        - Text Formatter/Parser
+        - Tools
+        - Tweens / Object Movements
+        - Documents
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Short Description
+      description: Concise one-line description (ideally noting UE version compatibility if known).
+      placeholder: UE5 networking helper plugin for character movement prediction.
+    validations:
+      required: true

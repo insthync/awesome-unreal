@@ -1,0 +1,58 @@
+name: Sync Upstream Mirror
+on:
+  schedule:
+    - cron: '0 5 * * *' # Daily at 05:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork:master with insthync/awesome-unreal:master
+        id: sync_mirror
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh repo sync "${{ github.repository }}" --branch master
+      - name: Handle upstream unavailable gracefully
+        if: steps.sync_mirror.outcome == 'failure'
+        run: |
+          echo "::warning::Upstream insthync/awesome-unreal sync failed or upstream is unavailable. Skipping merge into main."
+          exit 0
+      - name: Checkout main
+        if: steps.sync_mirror.outcome == 'success'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge master into main or open Sync PR on conflict
+        if: steps.sync_mirror.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin master
+          AHEAD=$(git rev-list --count main..origin/master)
+          if [ "$AHEAD" -eq 0 ]; then
+            echo "main is already up to date with master."
+            exit 0
+          fi
+          if git merge --no-edit origin/master; then
+            git push origin main
+            echo "Merged upstream changes cleanly into main."
+          else
+            git merge --abort
+            SYNC_BRANCH="sync/upstream-$(date +%Y%m%d)"
+            git checkout -b "$SYNC_BRANCH" origin/main
+            git merge -X ours --no-edit origin/master || true
+            git push -f origin "$SYNC_BRANCH"
+            gh pr create \
+              --base main \
+              --head "$SYNC_BRANCH" \
+              --title "Sync upstream changes from insthync/awesome-unreal" \
+              --body "Automated upstream sync encountered a merge conflict in \`README.md\`. Please review and resolve before merging into \`main\`." || true
+          fi
