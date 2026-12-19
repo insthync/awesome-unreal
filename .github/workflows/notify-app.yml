@@ -1,4 +1,4 @@
-name: Notify Marketplace App
+name: Notify App
 
 on:
   push:
@@ -10,10 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger AwesomeUnreal Pages enrich & deploy
-        if: ${{ secrets.APP_DISPATCH_TOKEN != '' }}
         env:
           TOKEN: ${{ secrets.APP_DISPATCH_TOKEN }}
         run: |
+          if [ -z "${TOKEN}" ]; then
+            echo "APP_DISPATCH_TOKEN not set; skipping cross-repo dispatch."
+            exit 0
+          fi
           curl -fsSL -X POST \
             -H "Accept: application/vnd.github+json" \
             -H "Authorization: Bearer ${TOKEN}" \
