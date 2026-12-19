@@ -11,10 +11,10 @@ jobs:
     if: contains(github.event.issue.labels.*.name, 'submission')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout clean master mirror
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
-          ref: master
+          ref: main
           fetch-depth: 0
       - name: Create submit/<slug> branch and open PR to main
         env:

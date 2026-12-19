@@ -1,34 +1,81 @@
 name: Push Vetted Submission Upstream
+
 on:
-  pull_request_target:
-    types: [closed, labeled]
+  push:
     branches: [main]
+    paths: ['README.md']
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Merged PR number in ScottKirvan/awesome-unreal to push upstream
+        required: true
+
 permissions:
-  contents: read
-  pull-requests: write
+  contents: write
+
 jobs:
   push_upstream:
-    if: |
-      github.event.pull_request.merged == true &&
-      contains(github.event.pull_request.labels.*.name, 'push-upstream') &&
-      startsWith(github.event.pull_request.head.ref, 'submit/')
     runs-on: ubuntu-latest
     steps:
-      - name: Open PR to insthync/awesome-unreal:master
+      - name: Checkout with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create upstream branch from master and open PR
         env:
-          GH_TOKEN: ${{ secrets.UPSTREAM_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.UPSTREAM_PR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          HEAD_BRANCH="${{ github.event.pull_request.head.ref }}"
-          PR_TITLE="${{ github.event.pull_request.title }}"
-          OWNER="${{ github.repository_owner }}"
-          EXISTING=$(gh pr list --repo insthync/awesome-unreal --head "${OWNER}:${HEAD_BRANCH}" --state all --json number --jq 'length')
-          if [ "$EXISTING" -gt 0 ]; then
-            echo "Upstream PR already exists for ${OWNER}:${HEAD_BRANCH}."
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "UPSTREAM_PR_TOKEN not set; skipping upstream PR."
             exit 0
           fi
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PR_NUM="${{ inputs.pr_number }}"
+          else
+            PR_NUM=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/pulls" --jq '[.[] | select(.labels[]?.name == "push-upstream")][0].number // empty')
+          fi
+
+          if [ -z "${PR_NUM}" ]; then
+            echo "No push-upstream label on merged PR; skipping upstream PR."
+            exit 0
+          fi
+
+          PR_TITLE=$(gh pr view "${PR_NUM}" --repo "${{ github.repository }}" --json title --jq '.title')
+          MERGE_SHA=$(gh pr view "${PR_NUM}" --repo "${{ github.repository }}" --json mergeCommit --jq '.mergeCommit.oid')
+          OWNER="${{ github.repository_owner }}"
+          UPSTREAM_BRANCH="upstream/pr-${PR_NUM}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin master
+          git checkout -B "${UPSTREAM_BRANCH}" origin/master
+
+          git diff "${MERGE_SHA}^1" "${MERGE_SHA}" -- README.md | git apply --3way || {
+            echo "Could not cleanly apply README.md diff onto master; skipping."
+            exit 0
+          }
+
+          if git diff --quiet; then
+            echo "No changes to push upstream."
+            exit 0
+          fi
+
+          git add README.md
+          git commit -m "${PR_TITLE}"
+          git push -f origin "${UPSTREAM_BRANCH}"
+
+          EXISTING=$(gh pr list --repo insthync/awesome-unreal --head "${OWNER}:${UPSTREAM_BRANCH}" --state all --json number --jq 'length')
+          if [ "$EXISTING" -gt 0 ]; then
+            echo "Upstream PR already exists for ${OWNER}:${UPSTREAM_BRANCH}."
+            exit 0
+          fi
+
           gh pr create \
             --repo insthync/awesome-unreal \
             --base master \
-            --head "${OWNER}:${HEAD_BRANCH}" \
-            --title "$PR_TITLE" \
-            --body "Submitted and vetted via ${GITHUB_REPOSITORY} (PR #${{ github.event.pull_request.number }})."
+            --head "${OWNER}:${UPSTREAM_BRANCH}" \
+            --title "${PR_TITLE}" \
+            --body "Submitted and vetted via ${GITHUB_REPOSITORY} (PR #${PR_NUM})."
