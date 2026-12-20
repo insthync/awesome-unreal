@@ -238,6 +238,7 @@ Load images into Unreal at runtime without hitches
 
 ## Online Services
 * [UE4_EOS_Plugin](https://github.com/gaslightgames/UE4_EOS_Plugin) - A plugin and sample project, built for Unreal Engine 4, that implements the Epic Online Services SDK
+* [SplatterVault Unreal SDK](https://github.com/splattervault/unreal-sdk) - Player sign-in (guests, email, Steam, Meta Quest and more), player data and an in-game store in C++ and Blueprint, plus game server helpers and a server module for starting dedicated servers.
 
 ## Physics
 * [UnrealJolt](https://github.com/Yadhu-S/UnrealJolt) - Jolt physics integration (Plugin) for Unreal Engine 5 (UE5)
