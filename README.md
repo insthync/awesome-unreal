@@ -234,7 +234,6 @@ Load images into Unreal at runtime without hitches
 
 ## Node
 * [Unreal-Magic-Nodes](https://github.com/BrUnOXaVIeRLeiTE/Unreal-Magic-Nodes) - Custom Kismet Node System that enables C++ code to be written on Blueprint Graphs.
-* [Unreal-Magic-Nodes-CS](https://github.com/BrUnOXaVIeRLeiTE/Unreal-Magic-Nodes-CS) - C# Magic Nodes
 
 ## Online Services
 * [UE4_EOS_Plugin](https://github.com/gaslightgames/UE4_EOS_Plugin) - A plugin and sample project, built for Unreal Engine 4, that implements the Epic Online Services SDK
