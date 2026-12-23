@@ -58,7 +58,6 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [ue5-automation](https://github.com/miracle1814/ue5-automation) - AI-driven UE5 Blueprint automation: node-level graph authoring, compile diagnostics, PIE runtime verification, and task-level undo. Supports UE 5.1 and 5.8 with prebuilt bridge DLLs.
 
 ## Anti Cheat / Cheat
-* [SCUE4-Plugin](https://github.com/BrUnOXaVIeRLeiTE/SCUE4-Plugin) - Secure-Client; Anti-Cheat Plugin for Unreal Engine 4.
 * [SCUE5-Plugin](https://github.com/BrUnOXaVIeRLeiTE/SCUE5-Plugin) - SCUE updated to Unreal 5.
 * [Meta Cheat Manager](https://github.com/JanSeliv/MetaCheatManager) - A plugin that allows to call cheats with custom meta names from the console command.
 
@@ -107,7 +106,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [VRExpansionPlugin](https://github.com/mordentral/VRExpansionPlugin) - A UE4 VR framework
 * [AdvancedSessionsPlugin](https://github.com/mordentral/AdvancedSessionsPlugin) - Advanced Sessions Plugin for UE4
 * [Cesium for Unreal](https://github.com/CesiumGS/cesium-unreal) - Bringing the 3D geospatial ecosystem to Unreal Engine
-* [AccelByte UE4 SDK](https://github.com/AccelByte/accelbyte-ue4-sdk) - AccelByte UE4 SDK is a plugin for Unreal Engine 4
+* [AccelByte Unreal SDK](https://github.com/AccelByte/accelbyte-unreal-sdk-plugin) - Official AccelByte Gaming Services SDK for Unreal Engine (supports UE4 and UE5)
 * [MindMaker](https://github.com/krumiaa/MindMaker) - MindMaker UE4 Machine Learning Toolkit
 * [UEAssimp](https://github.com/irajsb/UE4_Assimp) - Assimp Mesh Importer for UE
 * [RealtimeMeshComponent](https://github.com/TriAxis-Games/RealtimeMeshComponent) - Unreal Engine 5 plugin component for rendering runtime generated content.
@@ -332,7 +331,7 @@ Load images into Unreal at runtime without hitches
 * [Hermes](https://github.com/jorgenpt/Hermes) - An Unreal Engine plugin that allows direct (deep) links into the UE4 editor
 * [RedTalaria](https://github.com/cdpred/RedTalaria) - an Unreal Engine plugin providing a set of Hermes endpoints
 * [Pool Manager](https://github.com/JanSeliv/PoolManager) - A plugin that helps reuse objects, improving game performance by maintaining a pool of objects for reuse instead of creating and destroying them each time.
-* [UE_QuickLaunch](https://github.com/ScottKirvan/UE_QuickLaunch/releases) - A right-click UE project creator/launcher for Windows File Explorer
+* [UE_QuickLaunch](https://github.com/ScottKirvan/UE_QuickLaunch) - A right-click UE project creator/launcher for Windows File Explorer
 * [unreal-bp-csv-parsing](https://github.com/IncantaGames/unreal-bp-csv-parsing) - Unreal Engine plugin that adds CSV parsing blueprint nodes
 * [MDMetaDataEditor](https://github.com/DoubleDeez/MDMetaDataEditor) - Unreal Engine 5.1+ plugin to enable editing meta data of Blueprint Properties, Functions, and Function and Event Parameters
 * [UE-EasyJWT](https://github.com/sha3sha3/UE-EasyJWT) - JWT wrapper (Engine Sub-system) for Unreal Engine.
