@@ -9,7 +9,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 - [Character Movement](#character-movement)
 - [Controller](#controller)
 - [Pawn](#pawn)
-- [Physic](#physic)
+- [Physics](#physics)
 - [Plugin](#plugin)
 - [Data Exporter](#data-exporter)
 - [Database Connector](#database-connector)
@@ -31,7 +31,6 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 - [Networking](#networking)
 - [Node](#node)
 - [Online Services](#online-services)
-- [Physics](#physics)
 - [Project Templates](#project-templates)
 - [Scripting](#scripting)
 - [Serializing](#serializing)
@@ -87,7 +86,9 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [Pawn](https://github.com/BoredEngineer/MMT_Plugin) - Machinery Modelling Toolkit (Plugin for UE4)
 * [Morphs Player](https://github.com/JanSeliv/MorphsPlayer) - A plugin that allows to play Morph Targets directly on the animation track of your skeletal mesh.
 
-## Physic
+## Physics
+* [UnrealJolt](https://github.com/Yadhu-S/UnrealJolt) - Jolt physics integration (Plugin) for Unreal Engine 5 (UE5)
+* [MallangPhysics](https://github.com/wjsekrud/MallangPhysics) - Soft body plugin for UE 5.6-5.8: hands and objects dent, bulge and drag skeletal and static meshes, and the flesh jiggles, computed on the GPU (MIT)
 * [Box3DUnreal](https://github.com/alattanzio/Box3DUnreal) - Box3DUnreal: Box3D Physics for Unreal Engine
 
 ## Plugin
@@ -238,10 +239,6 @@ Load images into Unreal at runtime without hitches
 ## Online Services
 * [UE4_EOS_Plugin](https://github.com/gaslightgames/UE4_EOS_Plugin) - A plugin and sample project, built for Unreal Engine 4, that implements the Epic Online Services SDK
 * [SplatterVault Unreal SDK](https://github.com/splattervault/unreal-sdk) - Player sign-in (guests, email, Steam, Meta Quest and more), player data and an in-game store in C++ and Blueprint, plus game server helpers and a server module for starting dedicated servers.
-
-## Physics
-* [UnrealJolt](https://github.com/Yadhu-S/UnrealJolt) - Jolt physics integration (Plugin) for Unreal Engine 5 (UE5)
-* [MallangPhysics](https://github.com/wjsekrud/MallangPhysics) - Soft body plugin for UE 5.6-5.8: hands and objects dent, bulge and drag skeletal and static meshes, and the flesh jiggles, computed on the GPU (MIT)
 
 ## Project templates
 * [Nano](https://github.com/pfist/Nano) - A tiny template for tiny Unreal games.
