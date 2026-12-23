@@ -381,3 +381,4 @@ Load images into Unreal at runtime without hitches
 * [MassSample](https://github.com/Megafunk/MassSample) - Community Mass Sample
 * [Guide-UnrealEngine](https://github.com/MrRobinOfficial/Guide-UnrealEngine) - This repository is designed to help developers learn how to get started with Unreal Engine. This project includes tutorials and examples for using these tools with the Unreal Engine and C++
 * [Narxim-GAS-Example](https://github.com/Narxim/Narxim-GAS-Example) - A basic setup for using Epic's Gameplay Ability System.
+* [How to use Claude Code with Unreal Engine](https://starterloot.com/guides/how-to-use-claude-code-with-unreal-engine/) - Beginner setup guide for connecting Claude Code to Unreal Editor with Epic's Unreal MCP plugin, based on the UE 5.8 docs.
