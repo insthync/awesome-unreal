@@ -9,7 +9,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 - [Character Movement](#character-movement)
 - [Controller](#controller)
 - [Pawn](#pawn)
-- [Physic](#physic)
+- [Physics](#physics)
 - [Plugin](#plugin)
 - [Data Exporter](#data-exporter)
 - [Database Connector](#database-connector)
@@ -31,7 +31,6 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 - [Networking](#networking)
 - [Node](#node)
 - [Online Services](#online-services)
-- [Physics](#physics)
 - [Project Templates](#project-templates)
 - [Scripting](#scripting)
 - [Serializing](#serializing)
@@ -87,7 +86,9 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [Pawn](https://github.com/BoredEngineer/MMT_Plugin) - Machinery Modelling Toolkit (Plugin for UE4)
 * [Morphs Player](https://github.com/JanSeliv/MorphsPlayer) - A plugin that allows to play Morph Targets directly on the animation track of your skeletal mesh.
 
-## Physic
+## Physics
+* [UnrealJolt](https://github.com/Yadhu-S/UnrealJolt) - Jolt physics integration (Plugin) for Unreal Engine 5 (UE5)
+* [MallangPhysics](https://github.com/wjsekrud/MallangPhysics) - Soft body plugin for UE 5.6-5.8: hands and objects dent, bulge and drag skeletal and static meshes, and the flesh jiggles, computed on the GPU (MIT)
 * [Box3DUnreal](https://github.com/alattanzio/Box3DUnreal) - Box3DUnreal: Box3D Physics for Unreal Engine
 
 ## Plugin
@@ -127,6 +128,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [UEAgent](https://github.com/CarlxsMG/UEAgent) - MCP server built into the editor: 2,000+ tools that let AI agents like Claude Code create and edit Blueprints, materials, levels, Niagara and animation, with every change read back and verified.
 * [Asset to Text](https://sidewalk.reelary.app/asset-to-text/) - Free editor plugin: right-click Blueprints or Data Tables and copy them as Markdown text (graphs as pseudo-code in execution order, tables as Markdown tables) to paste into a chat or a coding agent. UE 5.6-5.8, Windows and macOS.
 * [Houdini Agent](https://github.com/Kazama-Suichiku/Houdini-Agent) - Open-source AI agent for Unreal Editor (and Houdini): edits Blueprint graphs, Widget Blueprints (UMG), materials, landscapes, PCG, Niagara and C++ classes in a live editor, compiles and reads back errors, renders screenshots to check its work, with batch rollback and checkpoints. UE 5.5+.
+* [Seele Art Unreal](https://github.com/SeeleAI/Seele-art-unreal) - Unreal Engine 5 editor plugin that validates transfers from Seele Web and imports meshes and textures into the current project.
 
 ## Effects
 * [UE4-AuroraEffect](https://github.com/Hideous/UE4-AuroraEffect) - A raymarched aurora borealis effect for Unreal 4
@@ -235,10 +237,7 @@ Load images into Unreal at runtime without hitches
 
 ## Online Services
 * [UE4_EOS_Plugin](https://github.com/gaslightgames/UE4_EOS_Plugin) - A plugin and sample project, built for Unreal Engine 4, that implements the Epic Online Services SDK
-
-## Physics
-* [UnrealJolt](https://github.com/Yadhu-S/UnrealJolt) - Jolt physics integration (Plugin) for Unreal Engine 5 (UE5)
-* [MallangPhysics](https://github.com/wjsekrud/MallangPhysics) - Soft body plugin for UE 5.6-5.8: hands and objects dent, bulge and drag skeletal and static meshes, and the flesh jiggles, computed on the GPU (MIT)
+* [SplatterVault Unreal SDK](https://github.com/splattervault/unreal-sdk) - Player sign-in (guests, email, Steam, Meta Quest and more), player data and an in-game store in C++ and Blueprint, plus game server helpers and a server module for starting dedicated servers.
 
 ## Project templates
 * [Nano](https://github.com/pfist/Nano) - A tiny template for tiny Unreal games.
@@ -362,6 +361,7 @@ Load images into Unreal at runtime without hitches
 * [micromegas](https://github.com/madesroches/micromegas) - Complete observability stack for UE5: instrumentation plugin, ingestion, SQL analytics and Grafana/notebook dashboards for logs, metrics and traces.
 * [Mint Polycount Checker](https://mint.gg/polycount-checker) - Free in-browser GLB/glTF triangle, vertex, draw-call, texture-memory and file-size counter with per-platform budget verdicts, useful before importing assets into Unreal Engine.
 * [Almighty](https://almighty.you/guides/import-glb-fbx-unreal-engine) - In-browser AI text-to-3D and image-to-3D generator exporting GLB/FBX/OBJ/STL with a UE5 import guide and free local GLB-to-FBX converter.
+* [unreal-engine-skills](https://github.com/multipliedtwice/unreal-engine-skills) - Open-source agent skills (Claude Code, Codex, Gemini CLI) that correct what AI coding agents get wrong about UE 5.9: changed defaults, deprecated cvars and APIs, and production traps, with sources.
 
 ## Tweens / Object Movements
 * [Fresh Cooked Tweens](https://github.com/jdcook/fresh_cooked_tweens) - A tweening library for Unreal Engine that provide convenient curve equations to ease a value between a start and end, like a position, scale, color, anything you want to smoothly change. 
@@ -376,3 +376,4 @@ Load images into Unreal at runtime without hitches
 * [MassSample](https://github.com/Megafunk/MassSample) - Community Mass Sample
 * [Guide-UnrealEngine](https://github.com/MrRobinOfficial/Guide-UnrealEngine) - This repository is designed to help developers learn how to get started with Unreal Engine. This project includes tutorials and examples for using these tools with the Unreal Engine and C++
 * [Narxim-GAS-Example](https://github.com/Narxim/Narxim-GAS-Example) - A basic setup for using Epic's Gameplay Ability System.
+* [How to use Claude Code with Unreal Engine](https://starterloot.com/guides/how-to-use-claude-code-with-unreal-engine/) - Beginner setup guide for connecting Claude Code to Unreal Editor with Epic's Unreal MCP plugin, based on the UE 5.8 docs.
