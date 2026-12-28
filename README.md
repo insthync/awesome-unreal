@@ -67,6 +67,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 ## Camera
 * [Advanced-Camera-Manager](https://github.com/oivio/Advanced-Camera-Manager) - Advanced Player Camera Component
 * [Editor-Camera-Position](https://github.com/zompi2/EditorCameraPositionUE4) - Editor plugin for convenient control of camera position in the editor view
+* [Enhanced Camera System](https://github.com/1SHAMAY1/Plugin-EnhancedCameraSystem) - UE 5.8+ modular push/pop camera stack driven by GameplayTag DataAssets with anti-clipping occlusion caching and smooth FOV/location/rotation blending (MIT).
 
 ## Character Movement
 * [SMN2](https://github.com/Reddy-dev/SMN2) - Character Movement Network Prediction easily accessible in UE5 Blueprints!
@@ -76,6 +77,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [ALS-Refactored](https://github.com/Sixze/ALS-Refactored) - Completely reworked and improved C++ version of Advanced Locomotion System V4.
 * [PredictedMovement](https://github.com/Vaei/PredictedMovement) - CMC extended for predicted abilities
 * [GASP-ALS](https://github.com/PolygonHive/GASP-ALS) - Game Animation Sample with ALS Layering
+* [Character Locomotion System](https://github.com/1SHAMAY1/Plugin-CharacterLocomotionSystem) - UE 5.8+ multiplayer-replicated CharacterMovementComponent extension for parkour/locomotion states with compact bit-flag replication (MIT).
 
 ## Controller
 * [LeapUnreal](https://github.com/leapmotion/leapunreal) - Leap Motion SDK for the Unreal Engine
@@ -129,6 +131,8 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [Asset to Text](https://sidewalk.reelary.app/asset-to-text/) - Free editor plugin: right-click Blueprints or Data Tables and copy them as Markdown text (graphs as pseudo-code in execution order, tables as Markdown tables) to paste into a chat or a coding agent. UE 5.6-5.8, Windows and macOS.
 * [Houdini Agent](https://github.com/Kazama-Suichiku/Houdini-Agent) - Open-source AI agent for Unreal Editor (and Houdini): edits Blueprint graphs, Widget Blueprints (UMG), materials, landscapes, PCG, Niagara and C++ classes in a live editor, compiles and reads back errors, renders screenshots to check its work, with batch rollback and checkpoints. UE 5.5+.
 * [Seele Art Unreal](https://github.com/SeeleAI/Seele-art-unreal) - Unreal Engine 5 editor plugin that validates transfers from Seele Web and imports meshes and textures into the current project.
+* [Validate All Assets](https://github.com/1SHAMAY1/Plugin-ValidateAllAssets) - UE 5.8+ editor asset validator for corrupt assets, broken references, circular dependencies, redirectors, and multi-convention naming rules with incremental caching (MIT).
+* [TypeMigrator](https://github.com/1SHAMAY1/Plugin-TypeMigrator) - UE 5.8+ editor plugin that exports Blueprints (CDO diffs, SCS, K2Node metadata) to Schema v2 JSON for automated analysis and C++ migration workflows (MIT).
 
 ## Effects
 * [UE4-AuroraEffect](https://github.com/Hideous/UE4-AuroraEffect) - A raymarched aurora borealis effect for Unreal 4
@@ -137,6 +141,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 
 ## Framework
 * [ArtilleryEco](https://github.com/OversizedSunCoreDev/ArtilleryEco) - Determinism, abilities, threaded input processing, and state management primitives married to a core set of basic tools used to bind to a weapon, character, entity, effect, or actor in a compositional and elegant way
+* [Unreal Essential Suite](https://github.com/1SHAMAY1/Unreal-Essential-Suite) - Collection of 8 standalone, MIT-licensed UE 5.8+ C++ plugins covering locomotion, camera, interaction, inventory, quests, UI, asset validation, and Blueprint inspection (124/124 passing headless tests).
 
 ## Game Data
 * [SUQS](https://github.com/sinbad/SUQS) - Steve's Unreal Quest System: data-driven quest system for UE4
@@ -170,6 +175,9 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [Bomber](https://github.com/JanSeliv/Bomber) - This project could be useful for learners, demonstrating a clean code base, the newest UE5 features, and multiplayer functionalities.
 * [Arc Activities](https://github.com/punyhumangames/ArcActivities) -  An Activity and Quest system with a custom editor graph for creating gameplay activities for UE5.  
 * [ALIS](https://github.com/fallintodusk/alis) - Open-source UE5 survival game with modular C++ gameplay and editor plugins, data-driven JSON definitions, AI-agent-friendly flows.
+* [Gameplay Interaction Framework](https://github.com/1SHAMAY1/Plugin-GameplayInteractionFramework) - UE 5.8+ replicated interaction framework with atomic contention locks, TTL lease expiration, and latency-compensated hold validation (MIT).
+* [Gameplay Inventory Framework](https://github.com/1SHAMAY1/Plugin-GameplayInventoryFramework) - UE 5.8+ fragment-based inventory framework using PrimaryDataAssets and per-instance dynamic parameter isolation (MIT).
+* [Gameplay Quest Framework](https://github.com/1SHAMAY1/Plugin-GameplayQuestFramework) - UE 5.8+ zero-tick quest framework powered by inverted GameplayTag event routing and FastArraySerializer deltas (MIT).
 
 ## Game Save
 * [SPUD](https://github.com/sinbad/SPUD) - Steve's Persistent Unreal Data library
@@ -303,6 +311,7 @@ Load images into Unreal at runtime without hitches
 * [RemWidgetComponent](https://github.com/RemRemRemRe/RemWidgetComponent) - Component for user widget
 * [RemWidgetComponentEditor](https://github.com/RemRemRemRe/RemWidgetComponentEditor) - Editor customization for RemWidgetComponent
 * [UMG Outliner](https://github.com/ichenpipi/UMGOutliner) - Unreal Engine 5 (UE5) editor plugin for inspecting and debugging live UMG widgets in PIE: widget tree, viewport picking, live property editing, and Sequencer animation preview.
+* [Common Frontend UI](https://github.com/1SHAMAY1/Plugin-CommonFrontendUI) - UE 5.8+ CommonUI frontend framework with data-driven settings menus, weak-pointer-safe async actions, and per-tab hybrid auto-save/buffered apply modes (MIT).
 
 ## Utilities
 * [ZipUtility Plugin](https://github.com/getnamo/ZipUtility-ue4) - Event driven 7zip utility plugin for Unreal Engine 4
