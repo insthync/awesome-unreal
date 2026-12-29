@@ -178,6 +178,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [CelShader](https://github.com/antidamage/CelShader) - Advanced CelShader project for Unreal Engine 4
 * [GhostMeshPlugin](https://github.com/NoahZuo/GhostMeshPlugin) - This is a UE4 plugin that can create ghost mesh in Unreal Engine 4
 * [CensoredUE4](https://github.com/BitReign/CensoredUE4) - World space area censoring solution for Unreal Engine 4. It is using blueprint actor for censoring and can be attached to any other blueprint actor like characters
+* [PhysMat PBR Energy Calibrator](https://physmatlab.com/calibrator.html) - Free zero-upload browser-local IEC 61966-2-1 sRGB-to-Linear PBR albedo & metallic leak calibrator for UE5 Lumen and 0 KB LUT 4D Analytic SSS workflows ([benchmarks](https://github.com/physmat-lab/PhysMat-SSS))
 
 ## Graphics Compute Plugins
 * [unrealcv](https://github.com/unrealcv/unrealcv) - UnrealCV: Connecting Computer Vision to Unreal Engine
