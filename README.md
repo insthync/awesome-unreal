@@ -361,6 +361,7 @@ Load images into Unreal at runtime without hitches
 * [RespawnStack](https://respawnstack.com) - Curated directory of AI tools for game development (art, audio, code, production).
 * [micromegas](https://github.com/madesroches/micromegas) - Complete observability stack for UE5: instrumentation plugin, ingestion, SQL analytics and Grafana/notebook dashboards for logs, metrics and traces.
 * [Mint Polycount Checker](https://mint.gg/polycount-checker) - Free in-browser GLB/glTF triangle, vertex, draw-call, texture-memory and file-size counter with per-platform budget verdicts, useful before importing assets into Unreal Engine.
+* [UE5 Skeleton Checker](https://cosindra.ai/tools/ue5-skeleton-checker) - Free in-browser check of an FBX, GLB or glTF character against the UE5 Manny skeleton: missing bones, Mixamo names, fingers, extra bones and the root. No account, the file is not uploaded.
 * [Almighty](https://almighty.you/guides/import-glb-fbx-unreal-engine) - In-browser AI text-to-3D and image-to-3D generator exporting GLB/FBX/OBJ/STL with a UE5 import guide and free local GLB-to-FBX converter.
 * [unreal-engine-skills](https://github.com/multipliedtwice/unreal-engine-skills) - Open-source agent skills (Claude Code, Codex, Gemini CLI) that correct what AI coding agents get wrong about UE 5.9: changed defaults, deprecated cvars and APIs, and production traps, with sources.
 
