@@ -75,6 +75,7 @@ Open-source plugins, tools, assets, templates, and learning resources for Unreal
 - [Function Picker](https://github.com/JanSeliv/FunctionPicker) - A plugin that allows to choose a function right in the property from any blueprint or asset.
 - [Hermes](https://github.com/jorgenpt/Hermes) - An Unreal Engine plugin that allows direct (deep) links into the UE4 editor.
 - [Houdini Agent](https://github.com/Kazama-Suichiku/Houdini-Agent) - Open-source AI agent for Unreal Editor (and Houdini): edits Blueprint graphs, Widget Blueprints (UMG), materials, landscapes, PCG, Niagara and C++ classes in a live editor, compiles and reads back errors, renders screenshots to check its work, with batch rollback and checkpoints. UE 5.5+.
+- [MDHarbor](https://github.com/OKKU-Okuda/MDHarbor) - Link Markdown specs to Blueprint functions and C++ properties, jump from assets back to the exact line, and find linked specs via Unreal MCP. UE 5.9, MIT.
 - [MDMetaDataEditor](https://github.com/DoubleDeez/MDMetaDataEditor) - Unreal Engine 5.1+ plugin to enable editing meta data of Blueprint Properties, Functions, and Function and Event Parameters.
 - [prefabricator-ue4](https://github.com/coderespawn/prefabricator-ue4) - Prefabricator - Prefab plugin for Unreal Engine 4.
 - [ProjectExodus](https://github.com/NegInfinity/ProjectExodus) - Project Exodus - Unity to Unreal scene/project transfer tool.
