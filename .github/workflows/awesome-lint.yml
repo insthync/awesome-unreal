@@ -1,0 +1,21 @@
+name: Awesome Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npx --yes awesome-lint README.md
+      - name: Test description length check
+        working-directory: .github/scripts
+        run: python3 -m unittest -v test_check_description_length
+      - name: Check description length (300 characters max)
+        run: python3 .github/scripts/check_description_length.py README.md
