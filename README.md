@@ -133,6 +133,7 @@ A categorized collection of awesome opensource Unreal Engine 4 repos
 * [Seele Art Unreal](https://github.com/SeeleAI/Seele-art-unreal) - Unreal Engine 5 editor plugin that validates transfers from Seele Web and imports meshes and textures into the current project.
 * [Validate All Assets](https://github.com/1SHAMAY1/Plugin-ValidateAllAssets) - UE 5.8+ editor asset validator for corrupt assets, broken references, circular dependencies, redirectors, and multi-convention naming rules with incremental caching (MIT).
 * [TypeMigrator](https://github.com/1SHAMAY1/Plugin-TypeMigrator) - UE 5.8+ editor plugin that exports Blueprints (CDO diffs, SCS, K2Node metadata) to Schema v2 JSON for automated analysis and C++ migration workflows (MIT).
+* [MDHarbor](https://github.com/OKKU-Okuda/MDHarbor) - Link Markdown specs to Blueprint functions and C++ properties, jump from assets back to the exact line, and find linked specs via Unreal MCP. UE 5.9, MIT.
 
 ## Effects
 * [UE4-AuroraEffect](https://github.com/Hideous/UE4-AuroraEffect) - A raymarched aurora borealis effect for Unreal 4
